@@ -8,7 +8,22 @@
 #include <ctime>      //系統時間相關函數 clock()等等
 #include <cstring>    //c型態字串函數 strlen()等等
 #include <climits>    //型態的限制  INT_MAX等等
-#include <windows.h>    //系統函數
+
+#ifdef _WIN32
+    // Windows 平台 (32-bit or 64-bit 都會定義 _WIN32)
+    #include <windows.h>
+    #include <tchar.h>
+    #include <commctrl.h> //window api的windows控制軟鍵
+#elif __APPLE__
+    // macOS / iOS
+    #include <TargetConditionals.h>
+    #if TARGET_OS_MAC
+        // macOS 特定程式碼
+        #include <unistd.h>   // macOS/Unix 常見 header
+    #endif
+#endif
+
+
 #include <fstream>    //檔案寫入匯出
 #include <vector>
 #include <string>
@@ -41,8 +56,6 @@
 #include <numeric>  //accumulate函數
 #include <bitset>
 //#include <type_info>(找不到type_info) // 定義bad_cast例外型別
-#include <tchar.h>
-#include <commctrl.h> //window api的windows控制軟鍵
 #if defined(UNICODE) || defined(_UNICODE)
 #define tcout std::wcout
 #else
